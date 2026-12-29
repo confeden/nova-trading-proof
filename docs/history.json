@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "updated_utc": null,
+  "account_fingerprint": "",
+  "ca_sha256": "fe0a709168455c86e794f19e1624269d27ac2e3489e39ba4ccd979912cc2f67b",
+  "tmon_figi": "TCS70A106DL2",
+  "tmon_annual_rate_pct": 13.0,
+  "peak_balance_rub": 0.0,
+  "max_dd_pct": 0.0,
+  "latest": null,
+  "cashflow_events": [],
+  "points": []
+}

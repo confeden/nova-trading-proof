@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nova Trading · Подтверждённый баланс</title>
+  <style>
+    :root {
+      --bg-0: #10253a;
+      --bg-1: #171f38;
+      --bg-2: #261b38;
+      --glass: rgba(14, 19, 32, 0.72);
+      --border: rgba(82, 104, 156, 0.46);
+      --divider: rgba(64, 82, 124, 0.42);
+      --text: #f8fafc;
+      --soft: #a5b2c6;
+      --muted: #8292aa;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --green-l: #4ade80;
+      --purple: #b695f8;
+      --red: #f87171;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      font-family: var(--sans);
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg-0) 0%, var(--bg-1) 50%, var(--bg-2) 100%) fixed;
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .brand span {
+      font-size: 18px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .pill.live {
+      background: rgba(8, 66, 52, 0.84);
+      border-color: rgba(34, 197, 148, 0.55);
+      color: var(--green-l);
+    }
+    .pill.link:hover {
+      border-color: var(--cyan);
+      color: #e0f2fe;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-l);
+      box-shadow: 0 0 8px rgba(74, 222, 168, 0.7);
+    }
+
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 960px) {
+      .grid-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .grid-kpi { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      position: relative;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      backdrop-filter: blur(10px);
+    }
+    .kpi { padding-top: 22px; }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20px;
+      width: 72px;
+      height: 4px;
+      border-radius: 0 0 4px 4px;
+      background: var(--accent, var(--cyan));
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .kpi-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent, var(--cyan));
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: var(--accent, var(--cyan));
+      background: rgba(18, 48, 76, 0.8);
+    }
+    .badge.green { background: rgba(8, 66, 52, 0.85); color: var(--green-l); }
+    .badge.red { background: rgba(69, 10, 10, 0.85); color: var(--red); }
+    .badge.purple { background: rgba(48, 34, 84, 0.85); color: var(--purple); }
+    .kpi-val {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 13px;
+      color: var(--soft);
+    }
+
+    .chart-card { margin-bottom: 18px; }
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .chart-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--soft);
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 8px; }
+    .swatch-solid { width: 22px; height: 3px; background: var(--cyan); border-radius: 2px; }
+    .swatch-dash {
+      width: 22px;
+      height: 0;
+      border-top: 3px dashed var(--green);
+    }
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+    }
+    svg.chart {
+      width: 100%;
+      height: 360px;
+      display: block;
+      overflow: visible;
+    }
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      display: none;
+      background: rgba(11, 18, 32, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      min-width: 195px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      z-index: 10;
+    }
+    .tooltip .t-dt { color: var(--soft); font-family: var(--mono); margin-bottom: 4px; }
+    .tooltip .t-row { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 900px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    h2 {
+      font-size: 16px;
+      margin: 0 0 12px;
+      letter-spacing: 0.02em;
+    }
+    .table-scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--divider);
+      white-space: nowrap;
+    }
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    td.num, th.num { text-align: right; font-family: var(--mono); }
+    a.run-link {
+      color: var(--cyan);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-weight: 600;
+    }
+    a.run-link:hover { text-decoration: underline; }
+    .pos { color: var(--green-l); }
+    .neg { color: var(--red); }
+
+    .cf-list {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 12px;
+      color: var(--soft);
+      font-family: var(--mono);
+    }
+    .cf-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(64, 82, 124, 0.3);
+    }
+    .audit-step {
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--soft);
+    }
+    .audit-step strong { color: var(--text); }
+    code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(82, 104, 156, 0.32);
+      border-radius: 6px;
+      padding: 2px 6px;
+      color: #e2e8f0;
+      word-break: break-all;
+    }
+    .cmd-box {
+      display: block;
+      margin-top: 6px;
+      padding: 9px 11px;
+      line-height: 1.45;
+    }
+    .meta-line {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    .empty-msg {
+      padding: 48px 16px;
+      text-align: center;
+      color: var(--soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">NOVA TRADING <span>/ VERIFIED</span></div>
+      <div class="header-right">
+        <a class="pill link" href="https://github.com/confeden/nova-trading-proof/actions" target="_blank" rel="noopener">Логи GitHub Actions ↗</a>
+        <a class="pill link" href="https://github.com/confeden/nova-trading-proof/blob/main/scripts/verify_balance.py" target="_blank" rel="noopener">Код проверки ↗</a>
+        <a class="pill link" href="https://github.com/confeden/nova-trading-proof/attestations" target="_blank" rel="noopener">Sigstore ↗</a>
+        <span class="pill live"><span class="dot"></span>VERIFIED</span>
+      </div>
+    </header>
+
+    <section class="grid-kpi">
+      <div class="card kpi" style="--accent: var(--cyan)">
+        <div class="kpi-top">
+          <span class="kpi-title">БАЛАНС</span>
+          <span class="badge" id="kRetPct">—</span>
+        </div>
+        <div class="kpi-val" id="kBalance">—</div>
+        <div class="kpi-sub" id="kRetSub">Ожидание первой проверки…</div>
+      </div>
+
+      <div class="card kpi" id="kAlphaCard" style="--accent: var(--green-l)">
+        <div class="kpi-top">
+          <span class="kpi-title">VS TMON@</span>
+          <span class="badge green" id="kTmonPct">TMON@ —</span>
+        </div>
+        <div class="kpi-val" id="kAlpha">—</div>
+        <div class="kpi-sub" id="kAlphaSub">Безрисковый ориентир</div>
+      </div>
+
+      <div class="card kpi" style="--accent: #60a5fa">
+        <div class="kpi-top">
+          <span class="kpi-title">ЧИСТЫЕ ПОПОЛНЕНИЯ</span>
+          <span class="badge" id="kCfCount">0 оп.</span>
+        </div>
+        <div class="kpi-val" id="kDeposits">—</div>
+        <div class="kpi-sub">Только INPUT / OUTPUT из API</div>
+        <ul class="cf-list" id="cfList"></ul>
+      </div>
+
+      <div class="card kpi" style="--accent: var(--purple)">
+        <div class="kpi-top">
+          <span class="kpi-title">ПИК / ПРОСАДКА</span>
+          <span class="badge purple" id="kDdPct">DD —</span>
+        </div>
+        <div class="kpi-val" id="kPeak">—</div>
+        <div class="kpi-sub" id="kUpdated">Последняя проверка: —</div>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-head">
+        <div class="chart-title">ДИНАМИКА БАЛАНСА · НЕЗАВИСИМЫЕ СВЕРКИ С Т-БАНК API</div>
+        <div class="legend">
+          <span class="leg-item"><span class="swatch-solid"></span>Баланс счёта</span>
+          <span class="leg-item"><span class="swatch-dash"></span>TMON@ (ориентир)</span>
+        </div>
+      </div>
+      <div class="chart-wrap" id="chartWrap">
+        <svg class="chart" id="chartSvg" viewBox="0 0 1100 360" preserveAspectRatio="none"></svg>
+        <div class="tooltip" id="tooltip"></div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <h2>Журнал проверок (неизменяемые логи)</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Время (МСК)</th>
+                <th class="num">Баланс</th>
+                <th class="num">Пополн.</th>
+                <th class="num">Доходность</th>
+                <th class="num">vs TMON@</th>
+                <th>Лог</th>
+              </tr>
+            </thead>
+            <tbody id="runsBody">
+              <tr><td colspan="6" class="empty-msg">Загрузка данных…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Как проверить подлинность</h2>
+        <div class="audit-step">
+          <strong>1. Проверьте открытый код сборщика</strong><br />
+          Скрипт <code>scripts/verify_balance.py</code> использует только стандартную библиотеку Python, напрямую обращается к <code>invest-public-api.tbank.ru</code> и проверяет сертификат Минцифры по закреплённому SHA-256. Позиции, тикеры и сделки отбрасываются в памяти.
+        </div>
+        <div class="audit-step">
+          <strong>2. Откройте лог запуска GitHub Actions</strong><br />
+          Каждая строка в таблице справа ссылается на неизменяемый запуск на серверах Microsoft/GitHub (<code>ubuntu-latest</code>). Сверьте баланс, сумму пополнений и SHA-256 файла <code>docs/history.json</code>.
+        </div>
+        <div class="audit-step">
+          <strong>3. Проверьте криптоподпись Sigstore</strong><br />
+          После каждого запуска создаётся Rekor/Sigstore-аттестация файла <code>docs/history.json</code>:
+          <code class="cmd-box">gh attestation verify docs/history.json --repo confeden/nova-trading-proof</code>
+        </div>
+        <div class="meta-line" id="auditMeta"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const fmtRub = (v, signed = false) => {
+      const n = Math.round(Number(v) || 0);
+      const body = Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      if (signed) return (n > 0 ? "+" : n < 0 ? "-" : "") + body + " ₽";
+      return (n < 0 ? "-" : "") + body + " ₽";
+    };
+    const fmtPct = (v, digits = 2) => {
+      const n = Number(v) || 0;
+      return (n >= 0 ? "+" : "") + n.toFixed(digits) + "%";
+    };
+    const fmtMsk = (iso) => {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      return d.toLocaleString("ru-RU", {
+        timeZone: "Europe/Moscow",
+        day: "2-digit", month: "2-digit", year: "2-digit",
+        hour: "2-digit", minute: "2-digit"
+      });
+    };
+
+    function niceStep125(raw) {
+      if (raw <= 0) return 100;
+      const exp = Math.floor(Math.log10(raw));
+      const base = Math.pow(10, exp);
+      const frac = raw / base;
+      for (const m of [1, 2, 5, 10]) if (frac <= m) return m * base;
+      return 10 * base;
+    }
+
+    function fmtTick(val, step) {
+      if (step >= 1000 && Math.round(step) % 1000 === 0) return Math.round(val / 1000) + "k";
+      if (step >= 50) return (val / 1000).toFixed(1) + "k";
+      return String(Math.round(val));
+    }
+
+    function renderChart(points) {
+      const svg = document.getElementById("chartSvg");
+      const tip = document.getElementById("tooltip");
+      const wrap = document.getElementById("chartWrap");
+      const W = 1100, H = 360;
+      const padL = 74, padR = 128, padT = 24, padB = 42;
+      const pw = W - padL - padR, ph = H - padT - padB;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+      if (!points || !points.length) {
+        svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" fill="#a5b2c6" font-size="16" text-anchor="middle">Первая проверка ещё не выполнена…</text>`;
+        return;
+      }
+
+      const t0 = points[0].ts;
+      const t1 = points.length > 1 ? Math.max(points[points.length - 1].ts, t0 + 60) : t0 + 3600;
+      const allY = [];
+      for (const p of points) {
+        allY.push(Number(p.balance_rub), Number(p.tmon_equity_rub ?? p.balance_rub));
+      }
+      const minY = Math.min(...allY), maxY = Math.max(...allY);
+      const spanY = Math.max(maxY - minY, 200);
+      const yPad = Math.max(spanY * 0.16, 60);
+      const step = niceStep125((spanY + yPad * 2) / 5);
+      const yLo = Math.floor((minY - yPad) / step) * step;
+      const yHi = Math.ceil((maxY + yPad) / step) * step;
+
+      const xOf = (ts) => points.length === 1 ? padL + pw / 2 : padL + ((ts - t0) / (t1 - t0)) * pw;
+      const yOf = (val) => padT + ph - ((val - yLo) / Math.max(1e-6, yHi - yLo)) * ph;
+
+      let html = `<defs><linearGradient id="eqGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
+      </linearGradient></defs>`;
+
+      for (let v = yLo; v <= yHi + step * 1e-6; v += step) {
+        const y = yOf(v);
+        html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(64,82,124,0.4)" stroke-dasharray="5 5"/>`;
+        html += `<text x="${padL - 10}" y="${y + 4}" fill="#94a3b8" font-size="12" font-family="monospace" text-anchor="end">${fmtTick(v, step)}</text>`;
+      }
+
+      const xTicks = Math.min(6, Math.max(2, points.length));
+      for (let i = 0; i < xTicks; i++) {
+        const frac = xTicks === 1 ? 0.5 : i / (xTicks - 1);
+        const ts = t0 + (t1 - t0) * frac;
+        const x = padL + pw * frac;
+        const lbl = new Date(ts * 1000).toLocaleString("ru-RU", {
+          timeZone: "Europe/Moscow",
+          day: "2-digit", month: "2-digit",
+          hour: "2-digit", minute: "2-digit"
+        });
+        html += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + ph}" stroke="rgba(64,82,124,0.25)" stroke-dasharray="4 6"/>`;
+        html += `<text x="${x}" y="${H - 14}" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">${lbl}</text>`;
+      }
+
+      if (points.length >= 2) {
+        const eqCoords = points.map(p => `${xOf(p.ts).toFixed(1)},${yOf(p.balance_rub).toFixed(1)}`);
+        const tmCoords = points.map(p => `${xOf(p.ts).toFixed(1)},${yOf(p.tmon_equity_rub ?? p.balance_rub).toFixed(1)}`);
+        const areaD = `M ${xOf(points[0].ts).toFixed(1)},${(padT + ph).toFixed(1)} L ${eqCoords.join(" L ")} L ${xOf(points[points.length - 1].ts).toFixed(1)},${(padT + ph).toFixed(1)} Z`;
+        html += `<path d="${areaD}" fill="url(#eqGrad)"/>`;
+        html += `<polyline points="${tmCoords.join(" ")}" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-dasharray="10 7"/>`;
+        html += `<polyline points="${eqCoords.join(" ")}" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>`;
+      } else {
+        html += `<text x="${W / 2}" y="${padT + 18}" fill="#a5b2c6" font-size="12" text-anchor="middle">Первая точка зафиксирована — линия появится со следующей почасовой проверкой</text>`;
+      }
+
+      const last = points[points.length - 1];
+      const lx = xOf(last.ts);
+      const ey = yOf(last.balance_rub);
+      const ty = yOf(last.tmon_equity_rub ?? last.balance_rub);
+      html += `<circle cx="${lx}" cy="${ty}" r="4.5" fill="#22c55e"/>`;
+      html += `<circle cx="${lx}" cy="${ey}" r="6.5" fill="#0e1320" stroke="#38bdf8" stroke-width="2.5"/>`;
+      html += `<circle cx="${lx}" cy="${ey}" r="3" fill="#f8fafc"/>`;
+
+      let tagEy = ey, tagTy = ty;
+      if (Math.abs(tagEy - tagTy) < 28) {
+        if (ey <= ty) { tagEy = ey - 14; tagTy = ty + 14; }
+        else { tagTy = ty - 14; tagEy = ey + 14; }
+      }
+      html += `<rect x="${W - padR + 10}" y="${tagEy - 12}" width="112" height="24" rx="6" fill="rgba(16,52,78,0.95)" stroke="rgba(56,189,248,0.85)"/>`;
+      html += `<text x="${W - padR + 66}" y="${tagEy + 4}" fill="#e0f2fe" font-size="12" font-family="monospace" font-weight="700" text-anchor="middle">${fmtRub(last.balance_rub)}</text>`;
+      html += `<rect x="${W - padR + 10}" y="${tagTy - 12}" width="112" height="24" rx="6" fill="rgba(12,48,34,0.95)" stroke="rgba(34,197,94,0.85)"/>`;
+      html += `<text x="${W - padR + 66}" y="${tagTy + 4}" fill="#dcfce7" font-size="11" font-family="monospace" font-weight="700" text-anchor="middle">TMON ${fmtRub(last.tmon_equity_rub ?? last.balance_rub)}</text>`;
+
+      html += `<line id="hoverLine" x1="0" y1="${padT}" x2="0" y2="${padT + ph}" stroke="rgba(148,163,184,0.45)" stroke-dasharray="3 3" visibility="hidden"/>`;
+      svg.innerHTML = html;
+
+      const hoverLine = document.getElementById("hoverLine");
+      svg.onmousemove = (ev) => {
+        const rect = svg.getBoundingClientRect();
+        const mx = (ev.clientX - rect.left) * (W / rect.width);
+        let best = points[0], bestDist = Infinity;
+        for (const p of points) {
+          const d = Math.abs(xOf(p.ts) - mx);
+          if (d < bestDist) { bestDist = d; best = p; }
+        }
+        const bx = xOf(best.ts);
+        hoverLine.setAttribute("x1", bx);
+        hoverLine.setAttribute("x2", bx);
+        hoverLine.setAttribute("visibility", "visible");
+        tip.style.display = "block";
+        tip.innerHTML = `
+          <div class="t-dt">${fmtMsk(best.date_utc)} МСК</div>
+          <div class="t-row"><span>Баланс:</span><strong style="color:#38bdf8">${fmtRub(best.balance_rub)}</strong></div>
+          <div class="t-row"><span>TMON@:</span><span style="color:#4ade80">${fmtRub(best.tmon_equity_rub ?? best.balance_rub)}</span></div>
+          <div class="t-row"><span>Доходность:</span><span>${fmtPct(best.profit_pct)}</span></div>
+          <div class="t-row"><span>vs TMON@:</span><span class="${(best.alpha_pct ?? 0) >= 0 ? "pos" : "neg"}">${fmtPct(best.alpha_pct)}</span></div>
+        `;
+        const wRect = wrap.getBoundingClientRect();
+        const relX = ev.clientX - wRect.left;
+        const tipX = relX > wRect.width * 0.65 ? relX - 215 : relX + 16;
+        tip.style.left = Math.max(8, tipX) + "px";
+        tip.style.top = "14px";
+      };
+      svg.onmouseleave = () => {
+        hoverLine.setAttribute("visibility", "hidden");
+        tip.style.display = "none";
+      };
+    }
+
+    async function boot() {
+      const resp = await fetch("./history.json?t=" + Date.now(), { cache: "no-store" });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      const data = await resp.json();
+      const pts = Array.isArray(data.points) ? data.points : [];
+      const lat = data.latest || (pts.length ? pts[pts.length - 1] : null);
+
+      if (lat) {
+        document.getElementById("kBalance").textContent = fmtRub(lat.balance_rub);
+        const rp = Number(lat.profit_pct || 0);
+        const kRet = document.getElementById("kRetPct");
+        kRet.textContent = fmtPct(rp);
+        kRet.className = "badge " + (rp >= 0 ? "" : "red");
+        document.getElementById("kRetSub").textContent = `${fmtRub(lat.profit_rub, true)} чистой прибыли`;
+
+        const ap = Number(lat.alpha_pct || 0);
+        const alphaCard = document.getElementById("kAlphaCard");
+        alphaCard.style.setProperty("--accent", ap >= 0 ? "var(--green-l)" : "var(--red)");
+        document.getElementById("kAlpha").textContent = fmtPct(ap);
+        document.getElementById("kTmonPct").textContent = `TMON@ ${fmtPct(lat.tmon_return_pct || 0)}`;
+        document.getElementById("kAlphaSub").textContent = `Разница: ${fmtRub(lat.alpha_rub || 0, true)} (≈${Number(data.tmon_annual_rate_pct || 13).toFixed(1)}% год.)`;
+
+        document.getElementById("kDeposits").textContent = fmtRub(lat.net_deposits_rub);
+        document.getElementById("kPeak").textContent = fmtRub(data.peak_balance_rub || lat.balance_rub);
+        document.getElementById("kDdPct").textContent = `DD -${Number(data.max_dd_pct || 0).toFixed(2)}%`;
+        document.getElementById("kUpdated").textContent = `Последняя проверка: ${fmtMsk(lat.date_utc)} МСК`;
+      }
+
+      const cfs = Array.isArray(data.cashflow_events) ? data.cashflow_events : [];
+      document.getElementById("kCfCount").textContent = `${cfs.length} оп.`;
+      const cfUl = document.getElementById("cfList");
+      cfUl.innerHTML = cfs.slice(-4).reverse().map(c =>
+        `<li><span>${c.date} (${c.type === "deposit" ? "ввод" : "вывод"})</span><span class="${c.amount_rub >= 0 ? "pos" : "neg"}">${fmtRub(c.amount_rub, true)}</span></li>`
+      ).join("");
+
+      const body = document.getElementById("runsBody");
+      if (!pts.length) {
+        body.innerHTML = `<tr><td colspan="6" class="empty-msg">Ожидание первого запуска GitHub Actions…</td></tr>`;
+      } else {
+        body.innerHTML = pts.slice().reverse().slice(0, 50).map(p => {
+          const runCell = p.run_url
+            ? `<a class="run-link" href="${p.run_url}" target="_blank" rel="noopener">#${String(p.run_id).slice(-6)} ↗</a>`
+            : "—";
+          return `<tr>
+            <td>${fmtMsk(p.date_utc)}</td>
+            <td class="num">${fmtRub(p.balance_rub)}</td>
+            <td class="num">${fmtRub(p.net_deposits_rub)}</td>
+            <td class="num ${(p.profit_pct ?? 0) >= 0 ? "pos" : "neg"}">${fmtPct(p.profit_pct)}</td>
+            <td class="num ${(p.alpha_pct ?? 0) >= 0 ? "pos" : "neg"}">${fmtPct(p.alpha_pct)}</td>
+            <td>${runCell}</td>
+          </tr>`;
+        }).join("");
+      }
+
+      document.getElementById("auditMeta").textContent =
+        `account_fp: ${data.account_fingerprint || "—"}  ·  ca_sha256: ${(data.ca_sha256 || "").slice(0, 16)}…  ·  точек: ${pts.length}`;
+
+      renderChart(pts);
+    }
+
+    boot().catch(err => {
+      document.getElementById("runsBody").innerHTML = `<tr><td colspan="6" class="empty-msg">Ошибка загрузки history.json: ${err.message}</td></tr>`;
+    });
+  </script>
+</body>
+</html>
