@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-29T19:16:08Z",
+  "updated_utc": "2026-12-30T01:17:21Z",
   "account_fingerprint": "fc4a7eca60e1",
   "ca_sha256": "fe0a709168455c86e794f19e1624269d27ac2e3489e39ba4ccd979912cc2f67b",
   "tmon_figi": "TCS70A106DL2",
-  "tmon_annual_rate_pct": 13.78,
+  "tmon_annual_rate_pct": 13.7,
   "peak_balance_rub": 100626.93,
-  "max_dd_pct": 0.0,
+  "max_dd_pct": 0.2469,
   "latest": {
-    "ts": 1798571768,
-    "date_utc": "2026-12-29T19:16:08Z",
-    "server_date_header": "Tue, 29 Dec 2026 19:16:09 GMT",
-    "balance_rub": 100626.93,
+    "ts": 1798593441,
+    "date_utc": "2026-12-30T01:17:21Z",
+    "server_date_header": "Wed, 30 Dec 2026 01:17:21 GMT",
+    "balance_rub": 100378.51,
     "net_deposits_rub": 100000.0,
-    "tmon_close": 170.5,
-    "run_id": "52594396072",
-    "run_url": "https://github.com/confeden/nova-trading-proof/actions/runs/52594396072",
-    "commit_sha": "3ff4af77eaa8",
-    "profit_rub": 626.93,
-    "profit_pct": 0.6269,
-    "tmon_equity_rub": 100000.0,
-    "tmon_return_pct": 0.0,
-    "alpha_rub": 626.93,
-    "alpha_pct": 0.6269
+    "tmon_close": 170.49,
+    "run_id": "52653180031",
+    "run_url": "https://github.com/confeden/nova-trading-proof/actions/runs/52653180031",
+    "commit_sha": "ab3891fd5769",
+    "profit_rub": 378.51,
+    "profit_pct": 0.3785,
+    "tmon_equity_rub": 100008.82,
+    "tmon_return_pct": 0.0088,
+    "alpha_rub": 369.69,
+    "alpha_pct": 0.3697
   },
   "cashflow_events": [
     {
@@ -48,6 +48,23 @@
       "tmon_return_pct": 0.0,
       "alpha_rub": 626.93,
       "alpha_pct": 0.6269
+    },
+    {
+      "ts": 1798593441,
+      "date_utc": "2026-12-30T01:17:21Z",
+      "server_date_header": "Wed, 30 Dec 2026 01:17:21 GMT",
+      "balance_rub": 100378.51,
+      "net_deposits_rub": 100000.0,
+      "tmon_close": 170.49,
+      "run_id": "52653180031",
+      "run_url": "https://github.com/confeden/nova-trading-proof/actions/runs/52653180031",
+      "commit_sha": "ab3891fd5769",
+      "profit_rub": 378.51,
+      "profit_pct": 0.3785,
+      "tmon_equity_rub": 100008.82,
+      "tmon_return_pct": 0.0088,
+      "alpha_rub": 369.69,
+      "alpha_pct": 0.3697
     }
   ]
 }
