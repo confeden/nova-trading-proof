@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-30T09:13:48Z",
+  "updated_utc": "2026-12-30T17:34:44Z",
   "account_fingerprint": "fc4a7eca60e1",
   "ca_sha256": "fe0a709168455c86e794f19e1624269d27ac2e3489e39ba4ccd979912cc2f67b",
   "tmon_figi": "TCS70A106DL2",
@@ -8,21 +8,21 @@
   "peak_balance_rub": 100626.93,
   "max_dd_pct": 0.2469,
   "latest": {
-    "ts": 1798622028,
-    "date_utc": "2026-12-30T09:13:48Z",
-    "server_date_header": "Wed, 30 Dec 2026 09:13:49 GMT",
-    "balance_rub": 100487.07,
+    "ts": 1798652084,
+    "date_utc": "2026-12-30T17:34:44Z",
+    "server_date_header": "Wed, 30 Dec 2026 17:34:44 GMT",
+    "balance_rub": 100486.86,
     "net_deposits_rub": 100000.0,
     "tmon_close": 170.72,
-    "run_id": "52718929253",
-    "run_url": "https://github.com/confeden/nova-trading-proof/actions/runs/52718929253",
-    "commit_sha": "2677215736cd",
-    "profit_rub": 487.07,
-    "profit_pct": 0.4871,
-    "tmon_equity_rub": 100022.39,
-    "tmon_return_pct": 0.0224,
-    "alpha_rub": 464.68,
-    "alpha_pct": 0.4647
+    "run_id": "52803683468",
+    "run_url": "https://github.com/confeden/nova-trading-proof/actions/runs/52803683468",
+    "commit_sha": "6d257afce53d",
+    "profit_rub": 486.86,
+    "profit_pct": 0.4869,
+    "tmon_equity_rub": 100035.78,
+    "tmon_return_pct": 0.0358,
+    "alpha_rub": 451.08,
+    "alpha_pct": 0.4511
   },
   "cashflow_events": [
     {
@@ -82,6 +82,23 @@
       "tmon_return_pct": 0.0224,
       "alpha_rub": 464.68,
       "alpha_pct": 0.4647
+    },
+    {
+      "ts": 1798652084,
+      "date_utc": "2026-12-30T17:34:44Z",
+      "server_date_header": "Wed, 30 Dec 2026 17:34:44 GMT",
+      "balance_rub": 100486.86,
+      "net_deposits_rub": 100000.0,
+      "tmon_close": 170.72,
+      "run_id": "52803683468",
+      "run_url": "https://github.com/confeden/nova-trading-proof/actions/runs/52803683468",
+      "commit_sha": "6d257afce53d",
+      "profit_rub": 486.86,
+      "profit_pct": 0.4869,
+      "tmon_equity_rub": 100035.78,
+      "tmon_return_pct": 0.0358,
+      "alpha_rub": 451.08,
+      "alpha_pct": 0.4511
     }
   ]
 }
