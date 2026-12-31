@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-31T14:17:26Z",
+  "updated_utc": "2026-12-31T21:18:43Z",
   "account_fingerprint": "fc4a7eca60e1",
   "ca_sha256": "fe0a709168455c86e794f19e1624269d27ac2e3489e39ba4ccd979912cc2f67b",
   "tmon_figi": "TCS70A106DL2",
-  "tmon_annual_rate_pct": 15.24,
+  "tmon_annual_rate_pct": 15.41,
   "peak_balance_rub": 100626.93,
   "max_dd_pct": 0.3664,
   "latest": {
-    "ts": 1798726646,
-    "date_utc": "2026-12-31T14:17:26Z",
-    "server_date_header": "Thu, 31 Dec 2026 14:17:27 GMT",
-    "balance_rub": 100290.74,
+    "ts": 1798751923,
+    "date_utc": "2026-12-31T21:18:43Z",
+    "server_date_header": "Thu, 31 Dec 2026 21:18:43 GMT",
+    "balance_rub": 100304.69,
     "net_deposits_rub": 100000.0,
-    "tmon_close": 170.8,
-    "run_id": "52980177445",
-    "run_url": "https://github.com/confeden/nova-trading-proof/actions/runs/52980177445",
-    "commit_sha": "86b385163843",
-    "profit_rub": 290.74,
-    "profit_pct": 0.2907,
-    "tmon_equity_rub": 100069.69,
-    "tmon_return_pct": 0.0697,
-    "alpha_rub": 221.05,
-    "alpha_pct": 0.2211
+    "tmon_close": 170.82,
+    "run_id": "53039903582",
+    "run_url": "https://github.com/confeden/nova-trading-proof/actions/runs/53039903582",
+    "commit_sha": "5958afa64086",
+    "profit_rub": 304.69,
+    "profit_pct": 0.3047,
+    "tmon_equity_rub": 100081.91,
+    "tmon_return_pct": 0.0819,
+    "alpha_rub": 222.78,
+    "alpha_pct": 0.2228
   },
   "cashflow_events": [
     {
@@ -61,10 +61,10 @@
       "commit_sha": "ab3891fd5769",
       "profit_rub": 378.51,
       "profit_pct": 0.3785,
-      "tmon_equity_rub": 100009.75,
-      "tmon_return_pct": 0.0097,
-      "alpha_rub": 368.76,
-      "alpha_pct": 0.3688
+      "tmon_equity_rub": 100009.85,
+      "tmon_return_pct": 0.0099,
+      "alpha_rub": 368.66,
+      "alpha_pct": 0.3687
     },
     {
       "ts": 1798622028,
@@ -78,10 +78,10 @@
       "commit_sha": "2677215736cd",
       "profit_rub": 487.07,
       "profit_pct": 0.4871,
-      "tmon_equity_rub": 100022.61,
-      "tmon_return_pct": 0.0226,
-      "alpha_rub": 464.46,
-      "alpha_pct": 0.4645
+      "tmon_equity_rub": 100022.84,
+      "tmon_return_pct": 0.0228,
+      "alpha_rub": 464.23,
+      "alpha_pct": 0.4642
     },
     {
       "ts": 1798652084,
@@ -95,10 +95,10 @@
       "commit_sha": "6d257afce53d",
       "profit_rub": 486.86,
       "profit_pct": 0.4869,
-      "tmon_equity_rub": 100036.13,
-      "tmon_return_pct": 0.0361,
-      "alpha_rub": 450.73,
-      "alpha_pct": 0.4507
+      "tmon_equity_rub": 100036.51,
+      "tmon_return_pct": 0.0365,
+      "alpha_rub": 450.35,
+      "alpha_pct": 0.4504
     },
     {
       "ts": 1798673360,
@@ -112,10 +112,10 @@
       "commit_sha": "1197f64cf9c3",
       "profit_rub": 258.19,
       "profit_pct": 0.2582,
-      "tmon_equity_rub": 100045.71,
-      "tmon_return_pct": 0.0457,
-      "alpha_rub": 212.48,
-      "alpha_pct": 0.2125
+      "tmon_equity_rub": 100046.18,
+      "tmon_return_pct": 0.0462,
+      "alpha_rub": 212.01,
+      "alpha_pct": 0.212
     },
     {
       "ts": 1798696763,
@@ -129,10 +129,10 @@
       "commit_sha": "78e5ca64e8fd",
       "profit_rub": 258.19,
       "profit_pct": 0.2582,
-      "tmon_equity_rub": 100056.24,
-      "tmon_return_pct": 0.0562,
-      "alpha_rub": 201.95,
-      "alpha_pct": 0.202
+      "tmon_equity_rub": 100056.82,
+      "tmon_return_pct": 0.0568,
+      "alpha_rub": 201.37,
+      "alpha_pct": 0.2014
     },
     {
       "ts": 1798726646,
@@ -146,10 +146,27 @@
       "commit_sha": "86b385163843",
       "profit_rub": 290.74,
       "profit_pct": 0.2907,
-      "tmon_equity_rub": 100069.69,
-      "tmon_return_pct": 0.0697,
-      "alpha_rub": 221.05,
-      "alpha_pct": 0.2211
+      "tmon_equity_rub": 100070.41,
+      "tmon_return_pct": 0.0704,
+      "alpha_rub": 220.33,
+      "alpha_pct": 0.2203
+    },
+    {
+      "ts": 1798751923,
+      "date_utc": "2026-12-31T21:18:43Z",
+      "server_date_header": "Thu, 31 Dec 2026 21:18:43 GMT",
+      "balance_rub": 100304.69,
+      "net_deposits_rub": 100000.0,
+      "tmon_close": 170.82,
+      "run_id": "53039903582",
+      "run_url": "https://github.com/confeden/nova-trading-proof/actions/runs/53039903582",
+      "commit_sha": "5958afa64086",
+      "profit_rub": 304.69,
+      "profit_pct": 0.3047,
+      "tmon_equity_rub": 100081.91,
+      "tmon_return_pct": 0.0819,
+      "alpha_rub": 222.78,
+      "alpha_pct": 0.2228
     }
   ]
 }
