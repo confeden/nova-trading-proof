@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2027-01-01T10:54:08Z",
+  "updated_utc": "2027-01-01T18:48:35Z",
   "account_fingerprint": "fc4a7eca60e1",
   "ca_sha256": "fe0a709168455c86e794f19e1624269d27ac2e3489e39ba4ccd979912cc2f67b",
   "tmon_figi": "TCS70A106DL2",
@@ -8,21 +8,21 @@
   "peak_balance_rub": 100626.93,
   "max_dd_pct": 0.3664,
   "latest": {
-    "ts": 1798800848,
-    "date_utc": "2027-01-01T10:54:08Z",
-    "server_date_header": "Fri, 01 Jan 2027 10:54:08 GMT",
+    "ts": 1798829315,
+    "date_utc": "2027-01-01T18:48:35Z",
+    "server_date_header": "Fri, 01 Jan 2027 18:48:35 GMT",
     "balance_rub": 100309.34,
     "net_deposits_rub": 100000.0,
     "tmon_close": 170.83,
-    "run_id": "53128328773",
-    "run_url": "https://github.com/confeden/nova-trading-proof/actions/runs/53128328773",
-    "commit_sha": "de022fdd9dec",
+    "run_id": "53183094820",
+    "run_url": "https://github.com/confeden/nova-trading-proof/actions/runs/53183094820",
+    "commit_sha": "9eadf278178b",
     "profit_rub": 309.34,
     "profit_pct": 0.3093,
-    "tmon_equity_rub": 100101.51,
-    "tmon_return_pct": 0.1015,
-    "alpha_rub": 207.83,
-    "alpha_pct": 0.2078
+    "tmon_equity_rub": 100114.13,
+    "tmon_return_pct": 0.1141,
+    "alpha_rub": 195.21,
+    "alpha_pct": 0.1952
   },
   "cashflow_events": [
     {
@@ -201,6 +201,23 @@
       "tmon_return_pct": 0.1015,
       "alpha_rub": 207.83,
       "alpha_pct": 0.2078
+    },
+    {
+      "ts": 1798829315,
+      "date_utc": "2027-01-01T18:48:35Z",
+      "server_date_header": "Fri, 01 Jan 2027 18:48:35 GMT",
+      "balance_rub": 100309.34,
+      "net_deposits_rub": 100000.0,
+      "tmon_close": 170.83,
+      "run_id": "53183094820",
+      "run_url": "https://github.com/confeden/nova-trading-proof/actions/runs/53183094820",
+      "commit_sha": "9eadf278178b",
+      "profit_rub": 309.34,
+      "profit_pct": 0.3093,
+      "tmon_equity_rub": 100114.13,
+      "tmon_return_pct": 0.1141,
+      "alpha_rub": 195.21,
+      "alpha_pct": 0.1952
     }
   ]
 }
