@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "updated_utc": "2027-01-01T18:48:35Z",
+  "updated_utc": "2027-01-02T00:34:46Z",
   "account_fingerprint": "fc4a7eca60e1",
   "ca_sha256": "fe0a709168455c86e794f19e1624269d27ac2e3489e39ba4ccd979912cc2f67b",
   "tmon_figi": "TCS70A106DL2",
-  "tmon_annual_rate_pct": 14.99,
+  "tmon_annual_rate_pct": 15.15,
   "peak_balance_rub": 100626.93,
   "max_dd_pct": 0.3664,
   "latest": {
-    "ts": 1798829315,
-    "date_utc": "2027-01-01T18:48:35Z",
-    "server_date_header": "Fri, 01 Jan 2027 18:48:35 GMT",
-    "balance_rub": 100309.34,
+    "ts": 1798850086,
+    "date_utc": "2027-01-02T00:34:46Z",
+    "server_date_header": "Sat, 02 Jan 2027 00:34:46 GMT",
+    "balance_rub": 100318.64,
     "net_deposits_rub": 100000.0,
-    "tmon_close": 170.83,
-    "run_id": "53183094820",
-    "run_url": "https://github.com/confeden/nova-trading-proof/actions/runs/53183094820",
-    "commit_sha": "9eadf278178b",
-    "profit_rub": 309.34,
-    "profit_pct": 0.3093,
-    "tmon_equity_rub": 100114.13,
-    "tmon_return_pct": 0.1141,
-    "alpha_rub": 195.21,
-    "alpha_pct": 0.1952
+    "tmon_close": 170.85,
+    "run_id": "53223684525",
+    "run_url": "https://github.com/confeden/nova-trading-proof/actions/runs/53223684525",
+    "commit_sha": "1d896747eef8",
+    "profit_rub": 318.64,
+    "profit_pct": 0.3186,
+    "tmon_equity_rub": 100205.28,
+    "tmon_return_pct": 0.2053,
+    "alpha_rub": 113.36,
+    "alpha_pct": 0.1134
   },
   "cashflow_events": [
     {
@@ -61,10 +61,10 @@
       "commit_sha": "ab3891fd5769",
       "profit_rub": 378.51,
       "profit_pct": 0.3785,
-      "tmon_equity_rub": 100009.6,
-      "tmon_return_pct": 0.0096,
-      "alpha_rub": 368.91,
-      "alpha_pct": 0.3689
+      "tmon_equity_rub": 99994.13,
+      "tmon_return_pct": -0.0059,
+      "alpha_rub": 384.38,
+      "alpha_pct": 0.3844
     },
     {
       "ts": 1798622028,
@@ -78,10 +78,10 @@
       "commit_sha": "2677215736cd",
       "profit_rub": 487.07,
       "profit_pct": 0.4871,
-      "tmon_equity_rub": 100022.26,
-      "tmon_return_pct": 0.0223,
-      "alpha_rub": 464.81,
-      "alpha_pct": 0.4648
+      "tmon_equity_rub": 100129.03,
+      "tmon_return_pct": 0.129,
+      "alpha_rub": 358.04,
+      "alpha_pct": 0.358
     },
     {
       "ts": 1798652084,
@@ -95,10 +95,10 @@
       "commit_sha": "6d257afce53d",
       "profit_rub": 486.86,
       "profit_pct": 0.4869,
-      "tmon_equity_rub": 100035.58,
-      "tmon_return_pct": 0.0356,
-      "alpha_rub": 451.28,
-      "alpha_pct": 0.4513
+      "tmon_equity_rub": 100129.03,
+      "tmon_return_pct": 0.129,
+      "alpha_rub": 357.83,
+      "alpha_pct": 0.3578
     },
     {
       "ts": 1798673360,
@@ -112,10 +112,10 @@
       "commit_sha": "1197f64cf9c3",
       "profit_rub": 258.19,
       "profit_pct": 0.2582,
-      "tmon_equity_rub": 100045.01,
-      "tmon_return_pct": 0.045,
-      "alpha_rub": 213.18,
-      "alpha_pct": 0.2132
+      "tmon_equity_rub": 100129.03,
+      "tmon_return_pct": 0.129,
+      "alpha_rub": 129.16,
+      "alpha_pct": 0.1292
     },
     {
       "ts": 1798696763,
@@ -129,10 +129,10 @@
       "commit_sha": "78e5ca64e8fd",
       "profit_rub": 258.19,
       "profit_pct": 0.2582,
-      "tmon_equity_rub": 100055.38,
-      "tmon_return_pct": 0.0554,
-      "alpha_rub": 202.81,
-      "alpha_pct": 0.2028
+      "tmon_equity_rub": 100129.03,
+      "tmon_return_pct": 0.129,
+      "alpha_rub": 129.16,
+      "alpha_pct": 0.1292
     },
     {
       "ts": 1798726646,
@@ -146,10 +146,10 @@
       "commit_sha": "86b385163843",
       "profit_rub": 290.74,
       "profit_pct": 0.2907,
-      "tmon_equity_rub": 100068.62,
-      "tmon_return_pct": 0.0686,
-      "alpha_rub": 222.12,
-      "alpha_pct": 0.2221
+      "tmon_equity_rub": 100175.95,
+      "tmon_return_pct": 0.176,
+      "alpha_rub": 114.79,
+      "alpha_pct": 0.1148
     },
     {
       "ts": 1798751923,
@@ -163,10 +163,10 @@
       "commit_sha": "5958afa64086",
       "profit_rub": 304.69,
       "profit_pct": 0.3047,
-      "tmon_equity_rub": 100079.82,
-      "tmon_return_pct": 0.0798,
-      "alpha_rub": 224.87,
-      "alpha_pct": 0.2249
+      "tmon_equity_rub": 100187.68,
+      "tmon_return_pct": 0.1877,
+      "alpha_rub": 117.01,
+      "alpha_pct": 0.117
     },
     {
       "ts": 1798771023,
@@ -180,10 +180,10 @@
       "commit_sha": "c900ab0ef5d1",
       "profit_rub": 304.69,
       "profit_pct": 0.3047,
-      "tmon_equity_rub": 100088.29,
-      "tmon_return_pct": 0.0883,
-      "alpha_rub": 216.4,
-      "alpha_pct": 0.2164
+      "tmon_equity_rub": 100187.68,
+      "tmon_return_pct": 0.1877,
+      "alpha_rub": 117.01,
+      "alpha_pct": 0.117
     },
     {
       "ts": 1798800848,
@@ -197,10 +197,10 @@
       "commit_sha": "de022fdd9dec",
       "profit_rub": 309.34,
       "profit_pct": 0.3093,
-      "tmon_equity_rub": 100101.51,
-      "tmon_return_pct": 0.1015,
-      "alpha_rub": 207.83,
-      "alpha_pct": 0.2078
+      "tmon_equity_rub": 100193.55,
+      "tmon_return_pct": 0.1935,
+      "alpha_rub": 115.79,
+      "alpha_pct": 0.1158
     },
     {
       "ts": 1798829315,
@@ -214,10 +214,27 @@
       "commit_sha": "9eadf278178b",
       "profit_rub": 309.34,
       "profit_pct": 0.3093,
-      "tmon_equity_rub": 100114.13,
-      "tmon_return_pct": 0.1141,
-      "alpha_rub": 195.21,
-      "alpha_pct": 0.1952
+      "tmon_equity_rub": 100193.55,
+      "tmon_return_pct": 0.1935,
+      "alpha_rub": 115.79,
+      "alpha_pct": 0.1158
+    },
+    {
+      "ts": 1798850086,
+      "date_utc": "2027-01-02T00:34:46Z",
+      "server_date_header": "Sat, 02 Jan 2027 00:34:46 GMT",
+      "balance_rub": 100318.64,
+      "net_deposits_rub": 100000.0,
+      "tmon_close": 170.85,
+      "run_id": "53223684525",
+      "run_url": "https://github.com/confeden/nova-trading-proof/actions/runs/53223684525",
+      "commit_sha": "1d896747eef8",
+      "profit_rub": 318.64,
+      "profit_pct": 0.3186,
+      "tmon_equity_rub": 100205.28,
+      "tmon_return_pct": 0.2053,
+      "alpha_rub": 113.36,
+      "alpha_pct": 0.1134
     }
   ]
 }
